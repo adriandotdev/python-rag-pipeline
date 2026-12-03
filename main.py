@@ -89,12 +89,21 @@ while True:
     )
     user_prompt = f"Context:\n{context}\n\nQuestion: {question}"
 
-    response = client.chat.completions.create(
+    response = client.responses.create(
         model=ai_model,
-        messages=[
+        input=[
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
+        reasoning={"effort": "minimal", "summary": "detailed"}
     )
+    
+    # response = client.chat.completions.create(
+    #     model=ai_model,
+    #     messages=[
+    #         {"role": "system", "content": system_prompt},
+    #         {"role": "user", "content": user_prompt},
+    #     ],
+    # )
 
-    print(f"\nAnswer: {response.choices[0].message.content}")
+    print(f"\nAnswer: {response.output_text}")

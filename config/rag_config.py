@@ -1,4 +1,6 @@
 from openai import OpenAI
+from google import genai
+
 from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer
 import streamlit as st
@@ -23,10 +25,12 @@ def chunk_text(text, chunk_size=1000, overlap=200):
 @st.cache_resource(show_spinner="Loading the policy assistant...")
 def app_config(api_key: str):
     client = OpenAI(
-        # base_url='https://openrouter.ai/api/v1', 
+        # base_url='https://openrouter.ai/api/v1',
         # api_key=api_key
-        base_url="http://localhost:11434/v1",
-        api_key="ollama",  # required by the library, ignored by Ollama
+        # base_url="http://localhost:11434/v1",
+        # api_key="ollama",  # required by the library, ignored by Ollama
+        base_url='https://openrouter.ai/api/v1',
+        api_key=api_key
     )
     
     # Extract text from the document
